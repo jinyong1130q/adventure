@@ -1,0 +1,82 @@
+{
+  "name": "word-adventure",
+  "productName": "똑똑한 단어 탐험대",
+  "version": "1.0.0",
+  "description": "유치원생과 초등학생을 위한 한글·영어 퍼즐 학습 게임",
+  "author": "Word Adventure Team",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:renderer": "tsc --noEmit -p tsconfig.json && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:renderer && npm run build:electron",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "dist:win": "npm run build && node scripts/dist-win.cjs",
+    "dist:dir": "npm run build && electron-builder --win dir --x64",
+    "sync-emoji": "node scripts/sync-emoji.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/gowun-dodum": "5.1.0",
+    "@fontsource/jua": "5.1.0",
+    "@twemoji/svg": "^15.0.0",
+    "@types/node": "20.17.6",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "resedit": "^1.7.2",
+    "typescript": "5.6.3",
+    "vite": "5.4.11",
+    "vitest": "2.1.8"
+  },
+  "build": {
+    "appId": "kr.wordadventure.app",
+    "productName": "똑똑한 단어 탐험대",
+    "executableName": "WordAdventure",
+    "copyright": "Word Adventure",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "똑똑한 단어 탐험대",
+      "uninstallDisplayName": "똑똑한 단어 탐험대",
+      "artifactName": "WordAdventure-Setup-${version}.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "language": "1042",
+      "deleteAppDataOnUninstall": false
+    },
+    "afterPack": "scripts/after-pack-win.cjs",
+    "publish": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "category": "english",
+  "type": "alphabet",
+  "items": [
+    { "upper": "A", "lower": "a", "word": "apple", "meaning": "사과", "emoji": "🍎" },
+    { "upper": "B", "lower": "b", "word": "bear", "meaning": "곰", "emoji": "🐻" },
+    { "upper": "C", "lower": "c", "word": "cat", "meaning": "고양이", "emoji": "🐱" },
+    { "upper": "D", "lower": "d", "word": "dog", "meaning": "개", "emoji": "🐶" },
+    { "upper": "E", "lower": "e", "word": "egg", "meaning": "달걀", "emoji": "🥚" },
+    { "upper": "F", "lower": "f", "word": "fish", "meaning": "물고기", "emoji": "🐟" },
+    { "upper": "G", "lower": "g", "word": "grape", "meaning": "포도", "emoji": "🍇" },
+    { "upper": "H", "lower": "h", "word": "house", "meaning": "집", "emoji": "🏠" },
+    { "upper": "I", "lower": "i", "word": "ice cream", "meaning": "아이스크림", "emoji": "🍨" },
+    { "upper": "J", "lower": "j", "word": "juice", "meaning": "주스", "emoji": "🧃" },
+    { "upper": "K", "lower": "k", "word": "kite", "meaning": "연", "emoji": "🪁" },
+    { "upper": "L", "lower": "l", "word": "lion", "meaning": "사자", "emoji": "🦁" },
+    { "upper": "M", "lower": "m", "word": "moon", "meaning": "달", "emoji": "🌙" },
+    { "upper": "N", "lower": "n", "word": "nose", "meaning": "코", "emoji": "👃" },
+    { "upper": "O", "lower": "o", "word": "orange", "meaning": "오렌지", "emoji": "🍊" },
+    { "upper": "P", "lower": "p", "word": "pig", "meaning": "돼지", "emoji": "🐷" },
+    { "upper": "Q", "lower": "q", "word": "queen", "meaning": "여왕", "emoji": "👸" },
+    { "upper": "R", "lower": "r", "word": "rabbit", "meaning": "토끼", "emoji": "🐰" },
+    { "upper": "S", "lower": "s", "word": "sun", "meaning": "해", "emoji": "☀️" },
+    { "upper": "T", "lower": "t", "word": "tiger", "meaning": "호랑이", "emoji": "🐯" },
+    { "upper": "U", "lower": "u", "word": "umbrella", "meaning": "우산", "emoji": "☂️" },
+    { "upper": "V", "lower": "v", "word": "violin", "meaning": "바이올린", "emoji": "🎻" },
+    { "upper": "W", "lower": "w", "word": "whale", "meaning": "고래", "emoji": "🐳" },
+    { "upper": "X", "lower": "x", "word": "fox", "meaning": "여우", "emoji": "🦊", "note": "x는 fox의 끝소리에서 들을 수 있어요." },
+    { "upper": "Y", "lower": "y", "word": "yo-yo", "meaning": "요요", "emoji": "🪀" },
+    { "upper": "Z", "lower": "z", "word": "zebra", "meaning": "얼룩말", "emoji": "🦓" }
+  ]
+}

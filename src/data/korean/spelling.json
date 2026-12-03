@@ -1,0 +1,216 @@
+{
+  "category": "korean",
+  "type": "spelling",
+  "items": [
+    {
+      "id": "sp01",
+      "correct": "설거지",
+      "wrong": "설겆이",
+      "sentence": "밥을 먹고 ○○를 도와드렸어요.",
+      "explanation": "‘설거지’가 바른 말이에요. ‘설겆이’는 틀린 말이에요."
+    },
+    {
+      "id": "sp02",
+      "correct": "깨끗이",
+      "wrong": "깨끗히",
+      "sentence": "손을 ○○ 씻어요.",
+      "explanation": "‘깨끗하다’처럼 ‘ㅅ’ 받침 뒤에서는 ‘-이’를 붙여 ‘깨끗이’라고 써요."
+    },
+    {
+      "id": "sp03",
+      "correct": "며칠",
+      "wrong": "몇일",
+      "sentence": "오늘은 ○○이에요?",
+      "explanation": "날짜를 물을 때는 언제나 ‘며칠’이라고 써요."
+    },
+    {
+      "id": "sp04",
+      "correct": "웬일",
+      "wrong": "왠일",
+      "sentence": "○○로 이렇게 일찍 왔니?",
+      "explanation": "‘어찌 된 일’이라는 뜻은 ‘웬일’이라고 써요."
+    },
+    {
+      "id": "sp05",
+      "correct": "왠지",
+      "wrong": "웬지",
+      "sentence": "○○ 기분이 좋아요.",
+      "explanation": "‘왜인지’가 줄어든 말이라서 ‘왠지’라고 써요."
+    },
+    {
+      "id": "sp06",
+      "correct": "금세",
+      "wrong": "금새",
+      "sentence": "아이스크림이 ○○ 녹았어요.",
+      "explanation": "‘금시에’가 줄어든 말이라서 ‘금세’라고 써요."
+    },
+    {
+      "id": "sp07",
+      "correct": "오랜만",
+      "wrong": "오랫만",
+      "sentence": "○○에 할머니를 만났어요.",
+      "explanation": "‘오래간만’이 줄어든 말이라서 ‘오랜만’이라고 써요."
+    },
+    {
+      "id": "sp08",
+      "correct": "베개",
+      "wrong": "배게",
+      "sentence": "푹신한 ○○를 베고 자요.",
+      "explanation": "잠잘 때 머리를 받치는 물건은 ‘베개’라고 써요."
+    },
+    {
+      "id": "sp09",
+      "correct": "찌개",
+      "wrong": "찌게",
+      "sentence": "저녁에 김치○○를 먹었어요.",
+      "explanation": "‘김치찌개’, ‘된장찌개’처럼 ‘찌개’라고 써요."
+    },
+    {
+      "id": "sp10",
+      "correct": "희한한",
+      "wrong": "희안한",
+      "sentence": "참 ○○○ 모양의 구름이에요.",
+      "explanation": "‘매우 드물고 신기하다’는 뜻의 말은 ‘희한하다’예요. 그래서 ‘희한한’이라고 써요."
+    },
+    {
+      "id": "sp11",
+      "correct": "어떡해",
+      "wrong": "어떻해",
+      "sentence": "숙제를 두고 왔어. ○○○?",
+      "explanation": "‘어떻게 해’가 줄어든 말이라서 ‘어떡해’라고 써요."
+    },
+    {
+      "id": "sp12",
+      "correct": "일부러",
+      "wrong": "일부로",
+      "sentence": "동생이 ○○○ 그런 게 아니에요.",
+      "explanation": "‘일부러’가 바른 말이에요."
+    },
+    {
+      "id": "sp13",
+      "correct": "곰곰이",
+      "wrong": "곰곰히",
+      "sentence": "○○○ 생각해 보았어요.",
+      "explanation": "‘곰곰이’가 바른 말이에요."
+    },
+    {
+      "id": "sp14",
+      "correct": "틈틈이",
+      "wrong": "틈틈히",
+      "sentence": "○○○ 책을 읽어요.",
+      "explanation": "같은 말이 겹친 ‘틈틈’ 뒤에는 ‘-이’를 붙여 ‘틈틈이’라고 써요."
+    },
+    {
+      "id": "sp15",
+      "correct": "꼼꼼히",
+      "wrong": "꼼꼼이",
+      "sentence": "숙제를 ○○○ 살펴보아요.",
+      "explanation": "‘꼼꼼하다’에서 온 말이라서 ‘꼼꼼히’라고 써요."
+    },
+    {
+      "id": "sp16",
+      "correct": "굳이",
+      "wrong": "궂이",
+      "sentence": "○○ 오지 않아도 괜찮아요.",
+      "explanation": "‘굳이’라고 쓰고 [구지]라고 읽어요."
+    },
+    {
+      "id": "sp17",
+      "correct": "떡볶이",
+      "wrong": "떡볶기",
+      "sentence": "간식으로 ○○○를 먹었어요.",
+      "explanation": "떡을 ‘볶아서’ 만든 음식이라서 ‘떡볶이’라고 써요."
+    },
+    {
+      "id": "sp18",
+      "correct": "육개장",
+      "wrong": "육계장",
+      "sentence": "아빠는 ○○○을 좋아해요.",
+      "explanation": "‘육개장’이 바른 말이에요."
+    },
+    {
+      "id": "sp19",
+      "correct": "돌멩이",
+      "wrong": "돌맹이",
+      "sentence": "냇가에서 동그란 ○○○를 주웠어요.",
+      "explanation": "‘돌멩이’가 바른 말이에요."
+    },
+    {
+      "id": "sp20",
+      "correct": "핑계",
+      "wrong": "핑게",
+      "sentence": "늦은 ○○를 대지 않아요.",
+      "explanation": "‘핑계’가 바른 말이에요."
+    },
+    {
+      "id": "sp21",
+      "correct": "해님",
+      "wrong": "햇님",
+      "sentence": "○○이 방긋 웃어요.",
+      "explanation": "‘해’에 ‘-님’이 붙은 말이라서 ‘ㅅ’을 넣지 않고 ‘해님’이라고 써요."
+    },
+    {
+      "id": "sp22",
+      "correct": "깍두기",
+      "wrong": "깍뚜기",
+      "sentence": "무로 ○○○를 담갔어요.",
+      "explanation": "‘깍두기’가 바른 말이에요."
+    },
+    {
+      "id": "sp23",
+      "correct": "싫증",
+      "wrong": "실증",
+      "sentence": "같은 놀이를 오래 하면 ○○이 나요.",
+      "explanation": "‘싫다’와 관련된 말이라서 ‘싫증’이라고 써요."
+    },
+    {
+      "id": "sp24",
+      "correct": "덮밥",
+      "wrong": "덥밥",
+      "sentence": "점심으로 카레 ○○을 먹었어요.",
+      "explanation": "밥 위에 반찬을 ‘덮어’ 먹는 음식이라서 ‘덮밥’이라고 써요."
+    },
+    {
+      "id": "sp25",
+      "correct": "얘기",
+      "wrong": "예기",
+      "sentence": "친구와 재미있는 ○○를 나눴어요.",
+      "explanation": "‘이야기’가 줄어든 말이라서 ‘얘기’라고 써요."
+    },
+    {
+      "id": "sp26",
+      "correct": "설레요",
+      "wrong": "설레여요",
+      "sentence": "내일 소풍을 가서 마음이 ○○○.",
+      "explanation": "기본형이 ‘설레다’라서 ‘설레요’라고 써요. ‘설레이다’는 틀린 말이에요."
+    },
+    {
+      "id": "sp27",
+      "correct": "눈곱",
+      "wrong": "눈꼽",
+      "sentence": "아침에 일어나 ○○을 떼었어요.",
+      "explanation": "‘눈곱’이라고 쓰고 [눈꼽]이라고 읽어요."
+    },
+    {
+      "id": "sp28",
+      "correct": "개수",
+      "wrong": "갯수",
+      "sentence": "사탕의 ○○를 세어 보아요.",
+      "explanation": "‘개수’는 ‘ㅅ’을 넣지 않고 써요."
+    },
+    {
+      "id": "sp29",
+      "correct": "안 돼",
+      "wrong": "안 되",
+      "sentence": "길에서 뛰면 ○ ○.",
+      "explanation": "‘안 되어’가 줄어든 말이라서 ‘안 돼’라고 써요."
+    },
+    {
+      "id": "sp30",
+      "correct": "무릅쓰고",
+      "wrong": "무릎쓰고",
+      "sentence": "추위를 ○○○○ 산에 올랐어요.",
+      "explanation": "‘무릅쓰다’가 바른 말이에요. 다리의 ‘무릎’과는 다른 말이에요."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 똑똑한 단어 탐험대 앱 아이콘: 토리(곰)와 '가' 블록 -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#BFEAF0"/>
+  <path d="M8 170 Q70 150 128 170 T248 170 V192 Q248 248 192 248 H64 Q8 248 8 192 Z" fill="#7FCBE0"/>
+  <circle cx="72" cy="70" r="26" fill="#C98B5B" stroke="#8F5B37" stroke-width="5"/>
+  <circle cx="72" cy="70" r="13" fill="#E9B58E"/>
+  <circle cx="184" cy="70" r="26" fill="#C98B5B" stroke="#8F5B37" stroke-width="5"/>
+  <circle cx="184" cy="70" r="13" fill="#E9B58E"/>
+  <circle cx="128" cy="128" r="80" fill="#C98B5B" stroke="#8F5B37" stroke-width="6"/>
+  <ellipse cx="128" cy="156" rx="34" ry="26" fill="#F3DCC0"/>
+  <ellipse cx="128" cy="144" rx="11" ry="8" fill="#2E3A63"/>
+  <ellipse cx="98" cy="120" rx="10" ry="13" fill="#2E3A63"/>
+  <ellipse cx="158" cy="120" rx="10" ry="13" fill="#2E3A63"/>
+  <circle cx="101" cy="115" r="4" fill="#fff"/>
+  <circle cx="161" cy="115" r="4" fill="#fff"/>
+  <path d="M114 166 Q128 178 142 166" stroke="#2E3A63" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="80" cy="150" rx="13" ry="8" fill="#FF9EB5" opacity="0.7"/>
+  <ellipse cx="176" cy="150" rx="13" ry="8" fill="#FF9EB5" opacity="0.7"/>
+  <g transform="rotate(10 196 196)">
+    <rect x="160" y="160" width="76" height="76" rx="18" fill="#FFE48A" stroke="#2E3A63" stroke-width="6"/>
+    <path d="M180 182 H200 Q200 204 182 214 M212 178 V220 M212 198 H224" stroke="#2E3A63" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

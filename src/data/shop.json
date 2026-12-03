@@ -1,0 +1,31 @@
+{
+  "items": [
+    { "id": "hat-party", "slot": "hat", "name": "파티 모자", "price": 5 },
+    { "id": "hat-flower", "slot": "hat", "name": "꽃 화관", "price": 10 },
+    { "id": "hat-beret", "slot": "hat", "name": "화가 베레모", "price": 15 },
+    { "id": "hat-straw", "slot": "hat", "name": "밀짚모자", "price": 20 },
+    { "id": "hat-crown", "slot": "hat", "name": "반짝 왕관", "price": 40 },
+    { "id": "glasses-round", "slot": "glasses", "name": "동글 안경", "price": 8 },
+    { "id": "glasses-star", "slot": "glasses", "name": "별 안경", "price": 15 },
+    { "id": "glasses-heart", "slot": "glasses", "name": "하트 안경", "price": 15 },
+    { "id": "glasses-sun", "slot": "glasses", "name": "멋쟁이 선글라스", "price": 25 },
+    { "id": "bag-backpack", "slot": "bag", "name": "탐험 배낭", "price": 12 },
+    { "id": "bag-satchel", "slot": "bag", "name": "꼬마 크로스백", "price": 18 },
+    { "id": "bag-balloon", "slot": "bag", "name": "풍선 다발", "price": 30 },
+    { "id": "outfit-scarf", "slot": "outfit", "name": "포근 목도리", "price": 10 },
+    { "id": "outfit-bowtie", "slot": "outfit", "name": "나비넥타이", "price": 12 },
+    { "id": "outfit-cape", "slot": "outfit", "name": "영웅 망토", "price": 30 },
+    { "id": "outfit-overalls", "slot": "outfit", "name": "멜빵바지", "price": 22 },
+    { "id": "bg-meadow", "slot": "background", "name": "꽃 들판", "price": 0 },
+    { "id": "bg-beach", "slot": "background", "name": "여름 바닷가", "price": 15 },
+    { "id": "bg-night", "slot": "background", "name": "별빛 밤하늘", "price": 25 },
+    { "id": "bg-candy", "slot": "background", "name": "사탕 마을", "price": 30 },
+    { "id": "bg-snow", "slot": "background", "name": "눈 내리는 숲", "price": 35 },
+    { "id": "face-smile", "slot": "expression", "name": "방긋", "price": 0 },
+    { "id": "face-happy", "slot": "expression", "name": "신나요", "price": 0 },
+    { "id": "face-wink", "slot": "expression", "name": "찡긋", "price": 8 },
+    { "id": "face-love", "slot": "expression", "name": "사랑해요", "price": 12 },
+    { "id": "face-wow", "slot": "expression", "name": "우와", "price": 12 },
+    { "id": "face-star", "slot": "expression", "name": "반짝반짝", "price": 20 }
+  ]
+}
