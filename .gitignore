@@ -4,3 +4,5 @@ dist-electron
 release
 *.log
 word-adventure-source.zip
+*.pfx
+*.p12

@@ -11,7 +11,7 @@
 2. 설치 위치를 고르고 설치를 누릅니다. 바탕화면과 시작 메뉴에 **똑똑한 단어 탐험대** 바로가기가 생깁니다.
 3. 바로가기를 눌러 실행합니다.
 
-> 코드 서명이 없는 설치 파일이라 처음 실행할 때 Windows SmartScreen 경고가 나올 수 있습니다. "추가 정보 → 실행"을 누르면 설치됩니다.
+> 지금 배포한 설치 파일은 코드 서명이 없어서 처음 실행할 때 Windows SmartScreen 경고가 나올 수 있습니다. "추가 정보 → 실행"을 누르면 설치됩니다.
 
 - **전체 화면**: `F11` 키, 또는 보호자 설정 → 설정 → 화면
 - **종료**: 창의 X 버튼을 누르면 "정말 그만할까요?" 확인 창이 한 번 더 나옵니다(아이의 실수로 꺼지는 것 방지).
@@ -60,6 +60,19 @@
   3. 둘 다 없으면 소리 없이 진행합니다. 게임은 정상 작동합니다.
 - **현재 이 저장소에는 녹음된 음성 파일이 들어 있지 않습니다.** 검증된 발음 파일을 확보하면 위 폴더에 넣고 다시 빌드하세요. 보호자 설정 → 설정 → 소리에서 이 PC에 한국어·영어 로컬 음성이 있는지 확인할 수 있습니다.
 
+### 녹음 대본 만들기
+
+```bash
+npx vite-node scripts/voice-list.ts   # → voice-script.csv (언어, 읽을 내용, 파일 이름)
+```
+
+- 실제 문제 생성기를 모든 게임·난이도에서 여러 번 돌려, 게임이 읽어 주는 글자·낱말·문장을 빠짐없이 모읍니다.
+- 지금 콘텐츠 기준으로 한국어 695개, 영어 230개입니다. 시드 600회와 3000회의 결과가 같았습니다.
+- 각 줄의 "읽을 내용"을 녹음하거나 음성 합성으로 만들고, "파일 이름" 열 그대로(예: `ko/사과.mp3`) `src/assets/sounds/voice/` 아래에 넣습니다. mp3·ogg·wav·m4a 를 쓸 수 있습니다.
+- `좨`·`툐` 같은 한 글자 항목은 모음 놀이터의 "자음+모음 합치기" 문제에서 실제로 읽어 주는 음절입니다.
+- 음성 합성 서비스로 만든 파일은 그 서비스의 약관이 게임에 넣어 배포하는 것을 허용하는지 확인하세요.
+- 콘텐츠를 추가하면 대본을 다시 만드세요.
+
 ## 개발 환경
 
 필요: Node.js 20 이상
@@ -73,7 +86,7 @@ npm run dist:win     # Windows 설치 파일 만들기 → release/WordAdventure
 node tests/e2e/electron-smoke.cjs   # Electron 실제 실행 점검 (Playwright 필요, Linux는 xvfb-run -a 앞에 붙이기)
 ```
 
-`dist:win` 은 Windows·Linux·macOS 어디서든 Wine 없이 동작합니다.
+`dist:win` 은 Windows·Linux·macOS 어디서든 Wine 없이 동작합니다(서명 없이 빌드할 때).
 - 실행 파일 아이콘과 버전 정보는 `scripts/after-pack-win.cjs` 가 순수 JavaScript(resedit)로 넣습니다.
 - 제거 프로그램은 electron-builder에 들어 있는 JavaScript 추출기로 꺼냅니다(`scripts/dist-win.cjs` 설명 참고).
 - 처음 빌드할 때 Windows용 Electron과 NSIS 도구를 GitHub에서 한 번 내려받습니다(이후 캐시 사용). 게임 자체는 인터넷을 쓰지 않습니다.
@@ -101,7 +114,30 @@ build/           앱 아이콘
 scripts/         이모지 복사, 아이콘 생성, Windows 빌드 보조 스크립트
 ```
 
+### 코드 서명 (선택)
+
+서명하면 SmartScreen에 게시자 이름이 표시됩니다. 서명하지 않아도 게임은 똑같이 동작합니다.
+
+1. 인증 기관(CA)에서 Windows 코드 서명 인증서(OV 또는 EV)를 발급받습니다. 발급 조건과 형식(.pfx 파일, USB 토큰, 클라우드 서명 등)은 인증 기관마다 다릅니다.
+2. **Windows PC** 에서 .pfx 파일 경로와 비밀번호를 환경 변수로 지정하고 빌드합니다.
+
+   ```powershell
+   $env:CSC_LINK = "C:\certs\word-adventure.pfx"
+   $env:CSC_KEY_PASSWORD = "인증서 비밀번호"
+   npm run dist:win
+   ```
+
+3. 인증서가 지정되면 앱 실행 파일, 설치 파일, 제거 프로그램에 서명합니다. 서명에 실패하면 서명 없는 파일을 만들지 않고 빌드를 멈춥니다.
+4. 결과 확인: 설치 파일을 오른쪽 클릭 → 속성 → **디지털 서명** 탭.
+
+- Linux·macOS 에서 인증서를 지정하면 `dist:win` 이 바로 멈춥니다(이 프로젝트는 Windows 에서의 서명만 지원).
+- .pfx 파일 대신 USB 토큰이나 클라우드 서명을 쓰는 인증서는 electron-builder 의 `win.signtoolOptions` 또는 `azureSignOptions` 설정이 따로 필요합니다(electron-builder 문서의 Code Signing 항목 참고).
+- 인증서 파일과 비밀번호는 저장소에 올리지 마세요.
+- 이 서명 설정은 실제 인증서로 시험해 보지 않았습니다. 인증서가 없을 때의 빌드와, Linux 에서 인증서를 지정하면 멈추는 동작만 확인했습니다.
+
 ## 콘텐츠 추가 방법
+
+현재 수록: 한글 낱말 187개, 영어 단어 162개, 한글 문장 42개, 영어 문장 42개, 맞춤법 문제 40개.
 
 게임 코드를 고치지 않고 JSON만 수정하면 됩니다. 새 항목은 다음 판부터 자동으로 출제됩니다.
 
@@ -109,11 +145,11 @@ scripts/         이모지 복사, 아이콘 생성, Windows 빌드 보조 스�
 |---|---|---|
 | `src/data/korean/words.json` | 한글 낱말 + 그림 | `{ "word": "사과", "emoji": "🍎", "group": "과일" }` |
 | `src/data/korean/jamo.json` | 자음·모음, 이름, 예시 낱말 | `{ "char": "ㄱ", "name": "기역", "example": "기린", "emoji": "🦒", "basic": true }` |
-| `src/data/korean/spelling.json` | 맞춤법 문제 | `{ "id": "sp31", "correct": "…", "wrong": "…", "sentence": "…○○…", "explanation": "…" }` |
-| `src/data/korean/sentences.json` | 문장 카드 (`accept`: 함께 인정할 다른 순서) | `{ "id": "ks33", "words": ["나는", "책을", "읽어요."], "emoji": "📖" }` |
+| `src/data/korean/spelling.json` | 맞춤법 문제 | `{ "id": "sp41", "correct": "…", "wrong": "…", "sentence": "…○○…", "explanation": "…" }` |
+| `src/data/korean/sentences.json` | 문장 카드 (`accept`: 함께 인정할 다른 순서) | `{ "id": "ks43", "words": ["나는", "책을", "읽어요."], "emoji": "📖" }` |
 | `src/data/english/words.json` | 영어 단어 + 뜻 + 그림 | `{ "word": "apple", "meaning": "사과", "emoji": "🍎", "group": "food" }` |
 | `src/data/english/alphabet.json` | 알파벳 26자와 예시 단어 | |
-| `src/data/english/sentences.json` | 영어 문장 카드 + 뜻 | `{ "id": "es33", "words": ["I", "am", "happy."], "meaning": "나는 행복해요." }` |
+| `src/data/english/sentences.json` | 영어 문장 카드 + 뜻 | `{ "id": "es43", "words": ["I", "am", "happy."], "meaning": "나는 행복해요." }` |
 | `src/data/shop.json` | 꾸미기 아이템 이름·가격 | |
 
 1. JSON에 항목을 추가합니다. 맞춤법 문제의 `sentence` 에는 빈칸 자리를 `○` 로 표시합니다.

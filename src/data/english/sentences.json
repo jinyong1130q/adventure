@@ -33,6 +33,16 @@
     { "id": "es29", "words": ["She", "is", "my", "sister."], "meaning": "그녀는 내 언니(누나, 여동생)예요.", "emoji": "👧" },
     { "id": "es30", "words": ["The", "sun", "is", "hot."], "meaning": "해가 뜨거워요.", "emoji": "☀️" },
     { "id": "es31", "words": ["I", "can", "see", "a", "star."], "meaning": "나는 별 하나를 볼 수 있어요.", "emoji": "⭐" },
-    { "id": "es32", "words": ["My", "dog", "is", "small."], "meaning": "내 개는 작아요.", "emoji": "🐶" }
+    { "id": "es32", "words": ["My", "dog", "is", "small."], "meaning": "내 개는 작아요.", "emoji": "🐶" },
+    { "id": "es33", "words": ["I", "like", "bananas."], "meaning": "나는 바나나를 좋아해요.", "emoji": "🍌" },
+    { "id": "es34", "words": ["The", "dog", "is", "running."], "meaning": "개가 달리고 있어요.", "emoji": "🐕" },
+    { "id": "es35", "words": ["She", "has", "a", "red", "hat."], "meaning": "그녀는 빨간 모자를 가지고 있어요.", "emoji": "👒" },
+    { "id": "es36", "words": ["Can", "you", "jump?"], "meaning": "너는 점프할 수 있니?", "emoji": "🤸" },
+    { "id": "es37", "words": ["I", "drink", "water."], "meaning": "나는 물을 마셔요.", "emoji": "💧" },
+    { "id": "es38", "words": ["The", "baby", "is", "sleeping."], "meaning": "아기가 자고 있어요.", "emoji": "👶" },
+    { "id": "es39", "words": ["We", "go", "to", "the", "park."], "meaning": "우리는 공원에 가요.", "emoji": "🌳" },
+    { "id": "es40", "words": ["It", "is", "a", "yellow", "bus."], "meaning": "그것은 노란 버스예요.", "emoji": "🚌" },
+    { "id": "es41", "words": ["I", "like", "to", "read", "books."], "meaning": "나는 책 읽는 것을 좋아해요.", "emoji": "📚" },
+    { "id": "es42", "words": ["How", "are", "you?"], "meaning": "잘 지내요? (안부 인사)", "emoji": "👋" }
   ]
 }
