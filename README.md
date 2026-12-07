@@ -118,8 +118,14 @@ scripts/         이모지 복사, 아이콘 생성, Windows 빌드 보조 스�
 
 서명하면 SmartScreen에 게시자 이름이 표시됩니다. 서명하지 않아도 게임은 똑같이 동작합니다.
 
-1. 인증 기관(CA)에서 Windows 코드 서명 인증서(OV 또는 EV)를 발급받습니다. 발급 조건과 형식(.pfx 파일, USB 토큰, 클라우드 서명 등)은 인증 기관마다 다릅니다.
-2. **Windows PC** 에서 .pfx 파일 경로와 비밀번호를 환경 변수로 지정하고 빌드합니다.
+1. 인증 기관(CA)에서 Windows 코드 서명 인증서(OV 또는 EV)를 발급받습니다.
+   - CA/브라우저 포럼 기준에 따라 **2023년 6월 1일 이후 발급되는 공개 코드 서명 인증서는 개인 키를 하드웨어(USB 토큰·HSM)나 클라우드 서명 서비스에 보관**해야 합니다. 그래서 새로 발급받는 인증서는 보통 `.pfx` 파일로 받을 수 없습니다.
+   - Microsoft의 Azure Artifact Signing(구 Trusted Signing)은 개인 개발자의 경우 미국·캐나다 거주자만 이용할 수 있다고 Microsoft 문서에 적혀 있습니다(2026년 12월 확인).
+2. 받은 인증서 방식에 맞게 electron-builder 서명 설정을 추가합니다.
+   - USB 토큰: 토큰 드라이버를 설치한 Windows PC에서 `win.signtoolOptions`(인증서 이름이나 지문 지정)
+   - Azure Artifact Signing: `win.azureSignOptions`
+   - 자세한 항목은 electron-builder 문서의 Code Signing 을 참고하세요.
+3. `.pfx` 파일이 있는 경우(2023년 6월 이전 발급분 등)에는 Windows PC 에서 아래처럼 바로 빌드할 수 있습니다.
 
    ```powershell
    $env:CSC_LINK = "C:\certs\word-adventure.pfx"
@@ -127,11 +133,10 @@ scripts/         이모지 복사, 아이콘 생성, Windows 빌드 보조 스�
    npm run dist:win
    ```
 
-3. 인증서가 지정되면 앱 실행 파일, 설치 파일, 제거 프로그램에 서명합니다. 서명에 실패하면 서명 없는 파일을 만들지 않고 빌드를 멈춥니다.
+   인증서가 지정되면 앱 실행 파일, 설치 파일, 제거 프로그램에 서명합니다. 서명에 실패하면 서명 없는 파일을 만들지 않고 빌드를 멈춥니다.
 4. 결과 확인: 설치 파일을 오른쪽 클릭 → 속성 → **디지털 서명** 탭.
 
 - Linux·macOS 에서 인증서를 지정하면 `dist:win` 이 바로 멈춥니다(이 프로젝트는 Windows 에서의 서명만 지원).
-- .pfx 파일 대신 USB 토큰이나 클라우드 서명을 쓰는 인증서는 electron-builder 의 `win.signtoolOptions` 또는 `azureSignOptions` 설정이 따로 필요합니다(electron-builder 문서의 Code Signing 항목 참고).
 - 인증서 파일과 비밀번호는 저장소에 올리지 마세요.
 - 이 서명 설정은 실제 인증서로 시험해 보지 않았습니다. 인증서가 없을 때의 빌드와, Linux 에서 인증서를 지정하면 멈추는 동작만 확인했습니다.
 
