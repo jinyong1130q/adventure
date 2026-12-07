@@ -125,7 +125,7 @@ scripts/         이모지 복사, 아이콘 생성, Windows 빌드 보조 스�
    - USB 토큰: 토큰 드라이버를 설치한 Windows PC에서 `win.signtoolOptions`(인증서 이름이나 지문 지정)
    - Azure Artifact Signing: `win.azureSignOptions`
    - 자세한 항목은 electron-builder 문서의 Code Signing 을 참고하세요.
-3. `.pfx` 파일이 있는 경우(2023년 6월 이전 발급분 등)에는 Windows PC 에서 아래처럼 바로 빌드할 수 있습니다.
+3. `.pfx` 파일이 있는 경우(사설 인증서 등)에는 Windows PC 에서 아래처럼 바로 빌드할 수 있습니다.
 
    ```powershell
    $env:CSC_LINK = "C:\certs\word-adventure.pfx"
