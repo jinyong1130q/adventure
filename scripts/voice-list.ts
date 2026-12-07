@@ -54,6 +54,12 @@ for (const g of GAMES) {
   }
 }
 
+if (process.exitCode) {
+  // 일부 게임에서 문제 생성이 실패하면 목록이 빠지므로, 기존 대본을 덮어쓰지 않습니다.
+  console.error('문제 생성 중 오류가 있어 voice-script.csv 를 만들지 않았습니다. 위 오류를 먼저 고치세요.');
+  process.exit(1);
+}
+
 const rows = [...found.values()].sort((a, b) => (a.lang === b.lang ? voiceKey(a.text, a.lang).localeCompare(voiceKey(b.text, b.lang), a.lang) : a.lang === 'ko' ? -1 : 1));
 const esc = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 const csv = ['언어,읽을 내용,파일 이름', ...rows.map((s) => [s.lang, s.text, `${s.lang}/${voiceKey(s.text, s.lang)}.mp3`].map(esc).join(','))].join('\n');
