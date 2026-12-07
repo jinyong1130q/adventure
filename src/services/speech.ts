@@ -34,6 +34,13 @@ export function setVoiceVolume(v: number): void {
   volume = v;
 }
 
+/** 게임에 들어 있는 녹음 파일 수 */
+export function voiceFileCount(lang: Lang): number {
+  let n = 0;
+  for (const k of fileMap.keys()) if (k.startsWith(lang + ':')) n++;
+  return n;
+}
+
 export function hasVoiceFile(text: string, lang: Lang): boolean {
   return fileMap.has(`${lang}:${voiceKey(text, lang)}`);
 }

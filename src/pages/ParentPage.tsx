@@ -4,7 +4,7 @@ import { GAMES, getGame } from '../games/registry';
 import { landProgress } from '../services/progress';
 import { Modal, TopBar } from '../components/ui';
 import { audio } from '../services/audio';
-import { canSpeak, speak } from '../services/speech';
+import { canSpeak, speak, voiceFileCount } from '../services/speech';
 import { bridge } from '../storage/persistence';
 import { formatDateTime, formatDuration } from '../utils/date';
 import type { DifficultyMode } from '../storage/schema';
@@ -247,8 +247,9 @@ export function ParentPage({ onBack, onQuit }: { onBack(): void; onQuit(): void 
                 </button>
               </div>
               <p className="field__help">
-                이 컴퓨터의 로컬 음성: 한국어 {voices.ko ? '있음' : '없음'} · 영어 {voices.en ? '있음' : '없음'}. 녹음 파일이 없고 로컬 음성도 없으면 소리 없이 진행돼요. (Windows 설정 → 시간 및 언어 → 음성에서 음성을 추가할 수
-                있어요.)
+                게임에 들어 있는 녹음: 한국어 {voiceFileCount('ko')}개 · 영어 {voiceFileCount('en')}개. 이 컴퓨터의 로컬 음성: 한국어 {voices.ko ? '있음' : '없음'} · 영어{' '}
+                {voices.en ? '있음' : '없음'}. 녹음이 없는 낱말은 로컬 음성으로 읽고, 둘 다 없으면 소리 없이 진행돼요. (Windows 설정 → 시간 및 언어 → 음성에서 음성을
+                추가할 수 있어요.)
               </p>
             </fieldset>
 

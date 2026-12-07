@@ -172,6 +172,47 @@ const text = (r) => r.win.evaluate(() => document.body.innerText);
   check('window.open denied', popup);
   await hardQuit(r);
 
+  // 6) English voice files: the game plays a bundled mp3, and a file name with spaces loads
+  r = await launch('6-voice');
+  if ((await text(r)).includes('저장 파일')) await r.win.getByRole('button', { name: '확인' }).click().catch(() => {});
+  if ((await text(r)).includes('누가 함께 탐험할까요')) await r.win.getByText('초등학생 친구').click();
+  await r.win.evaluate(() => {
+    window.__played = [];
+    const orig = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const rec = { src: this.currentSrc || this.src, state: 'pending', duration: 0 };
+      window.__played.push(rec);
+      this.addEventListener('playing', () => { rec.state = 'playing'; rec.duration = this.duration; }, { once: true });
+      this.addEventListener('error', () => { rec.state = 'error'; }, { once: true });
+      return orig.call(this);
+    };
+  });
+  await r.win.getByText('보호자').first().click();
+  const q = await r.win.locator('.gate__q').innerText();
+  const [qa, qb] = q.match(/\d+/g).map(Number);
+  for (const d of String(qa + qb)) await r.win.locator('.gate__key', { hasText: new RegExp('^' + d + '$') }).click();
+  await r.win.locator('.gate__key--ok').click();
+  await r.win.getByRole('tab', { name: '설정' }).click();
+  const help = await text(r);
+  check('parent settings shows bundled English voice count', /영어 2\d\d개/.test(help), (help.match(/게임에 들어 있는 녹음[^.]*/) || [''])[0]);
+  await r.win.getByRole('button', { name: '영어 음성 확인' }).click();
+  await r.win.waitForTimeout(1500);
+  const played = await r.win.evaluate(() => window.__played);
+  const mp3 = played.filter((p) => /\/assets\/apple-[^/]+\.mp3$/.test(decodeURI(p.src)));
+  check('English voice check plays bundled apple.mp3', mp3.length > 0 && mp3.every((p) => p.state === 'playing' && p.duration > 0.2),
+    JSON.stringify(played.map((p) => [decodeURI(p.src).split('/').pop(), p.state, Number(p.duration).toFixed(2)])));
+  const assetsDir = path.join(process.env.APP || app, 'dist', 'assets');
+  const spaced = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir).find((f) => f.endsWith('.mp3') && f.includes(' ')) : null;
+  const spacedOk = spaced && await r.win.evaluate((name) => new Promise((res) => {
+    const a = new Audio('./assets/' + name);
+    a.addEventListener('canplaythrough', () => res(a.duration > 0.3), { once: true });
+    a.addEventListener('error', () => res(false), { once: true });
+    setTimeout(() => res(false), 5000);
+  }), spaced);
+  check('voice file with spaces in name loads', spacedOk, spaced);
+  check('no console errors run6', r.errors.length === 0, r.errors.join(' | '));
+  await hardQuit(r);
+
   for (const x of results) console.log((x.ok ? 'PASS' : 'FAIL') + '  ' + x.name + (x.info ? '  — ' + x.info : ''));
   console.log(results.filter((x) => !x.ok).length === 0 ? 'ALL PASS' : 'SOME FAILED');
 })().catch((e) => { console.error(e); for (const x of results) console.log((x.ok ? 'PASS' : 'FAIL') + '  ' + x.name); process.exit(1); });

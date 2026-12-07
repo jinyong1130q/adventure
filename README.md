@@ -58,7 +58,14 @@
   1. `src/assets/sounds/voice/ko|en/` 에 넣은 녹음 파일 (자세한 규칙은 그 폴더의 README)
   2. Windows에 설치된 **로컬 음성**(온라인 음성 서비스는 쓰지 않음)
   3. 둘 다 없으면 소리 없이 진행합니다. 게임은 정상 작동합니다.
-- **현재 이 저장소에는 녹음된 음성 파일이 들어 있지 않습니다.** 검증된 발음 파일을 확보하면 위 폴더에 넣고 다시 빌드하세요. 보호자 설정 → 설정 → 소리에서 이 PC에 한국어·영어 로컬 음성이 있는지 확인할 수 있습니다.
+- **영어 음성 229개가 게임에 들어 있습니다.** 영어 음성이 없는 Windows(한국어판 등)에서도 영어 단어·알파벳·문장을 읽어 줍니다.
+  - 오프라인 음성 합성 모델 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)(Apache-2.0)과 [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)(MIT)로 만들었습니다. 기본 목소리는 `af_heart` 입니다.
+  - 사람이 직접 들어 보는 대신 음성 인식 모델 두 개(Whisper base.en, small.en)로 자동 검사했습니다. 두 모델 모두 대본과 똑같이 알아들은 파일만 넣었습니다.
+  - 기본 목소리로 짧은 낱말 23개가 정확히 들리지 않아서, 이 낱말들은 다른 목소리(bella·nicole·sarah)나 다른 속도로 만들었습니다. 그래서 몇몇 낱말은 목소리가 조금 다릅니다. 목록: `src/assets/sounds/voice/en-generation-report.tsv`
+  - `koala` 는 어떤 목소리로도 검사를 통과하지 못해 파일을 넣지 않았습니다. 이 낱말은 Windows 영어 음성이 있으면 그것으로 읽고, 없으면 소리 없이 진행합니다.
+  - 자동 검사는 사람이 듣는 것과 다를 수 있습니다. 이상하게 들리는 파일이 있으면 같은 이름의 녹음으로 바꿔 넣으면 됩니다.
+- **한국어 녹음 파일은 아직 없습니다.** 한국어는 Windows의 한국어 로컬 음성으로 읽습니다.
+- 보호자 설정 → 설정 → 소리에서 게임에 들어 있는 녹음 수와 이 PC의 로컬 음성 유무를 확인할 수 있습니다.
 
 ### 녹음 대본 만들기
 
@@ -66,6 +73,7 @@
 npx vite-node scripts/voice-list.ts   # → voice-script.csv (언어, 읽을 내용, 파일 이름)
 ```
 
+- 영어 음성 파일을 다시 만드는 방법은 `scripts/voice-en/README.md` 를 보세요.
 - 실제 문제 생성기를 모든 게임·난이도에서 여러 번 돌려, 게임이 읽어 주는 글자·낱말·문장을 빠짐없이 모읍니다.
 - 지금 콘텐츠 기준으로 한국어 695개, 영어 230개입니다. 시드 600회와 3000회의 결과가 같았습니다.
 - 각 줄의 "읽을 내용"을 녹음하거나 음성 합성으로 만들고, "파일 이름" 열 그대로(예: `ko/사과.mp3`) `src/assets/sounds/voice/` 아래에 넣습니다. mp3·ogg·wav·m4a 를 쓸 수 있습니다.
@@ -166,4 +174,5 @@ scripts/         이모지 복사, 아이콘 생성, Windows 빌드 보조 스�
 
 - 글꼴: [Jua](https://fonts.google.com/specimen/Jua), [Gowun Dodum](https://fonts.google.com/specimen/Gowun+Dodum) — SIL Open Font License 1.1 (`@fontsource` 패키지로 포함)
 - 그림(이모지): [Twemoji](https://github.com/jdecked/twemoji) — Copyright Twitter, Inc and other contributors, 그래픽 CC-BY 4.0 (`@twemoji/svg` 패키지에서 필요한 파일만 `src/assets/images/emoji` 에 복사)
+- 영어 음성: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 모델(Apache-2.0)로 생성, [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)(MIT) 사용. 생성 과정에서 쓴 espeak-ng(GPLv3)는 게임에 포함되지 않습니다.
 - 캐릭터(토리·루루·피코·몽이), 섬·지도·아이콘 일러스트, 효과음·배경음악: 이 프로젝트에서 직접 제작 (SVG 코드, Web Audio 합성)
